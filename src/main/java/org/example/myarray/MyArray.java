@@ -1,5 +1,7 @@
 package org.example.myarray;
 
+import java.util.HashMap;
+
 /**
  * 数组相关
  */
@@ -30,7 +32,29 @@ public class MyArray {
         return new String(cs);
     }
 
+    /**
+     * 最长无重复子数组
+     * 可以使用HashMap来存储对应的数字和下标
+     */
+    public int maxLength (int[] arr) {
+        int maxLength = 0;
+        if(arr==null || arr.length==0) {
+            return maxLength;
+        }
 
+        int left = 0;
+        HashMap<Integer, Integer> hashMap = new HashMap<>();
+        for(int right=0; right<arr.length; right++) {
+            int key = arr[right];
+            if(hashMap.containsKey(key) && hashMap.get(key)>=left) {
+                left = hashMap.get(key) + 1;
+            }
+            hashMap.put(key, right);
+            maxLength = Math.max(maxLength, right - left + 1);
+        }
+
+        return maxLength;
+    }
 
 
 }

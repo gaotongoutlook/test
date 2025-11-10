@@ -56,10 +56,39 @@ public class MyStack {
     }
 
     /**
-     * 接雨水 单调栈
+     * 接雨水 单调栈 构建单调递减的单调栈，当碰到比栈顶元素大的元素时候，做结算
      */
     public long maxWater (int[] arr) {
-        // write code here
+        int maxWater = 0;
+        if(arr==null || arr.length<=2) {
+            return maxWater;
+        }
+
+        Stack<Integer> stackIndex = new Stack<>();
+        for(int right=0; right<arr.length; right++) {
+            int curValue = arr[right];
+            // 相等也可以储水 边界条件
+            while (!stackIndex.isEmpty() && arr[stackIndex.peek()] <= curValue) {
+                int leftIndex = stackIndex.pop();
+                if(!stackIndex.isEmpty()) {
+                    int height = Math.min(arr[stackIndex.peek()], curValue) - arr[leftIndex];
+                    int width = right - leftIndex;
+                    maxWater += height * width;
+                }
+            }
+            stackIndex.push(right);
+        }
+
+        System.out.println(maxWater);
+
+        return maxWater;
     }
+
+    public static void main(String[] args) {
+        MyStack myStack = new MyStack();
+        long result = myStack.maxWater(new int[]{3,1,2,5,2,4});
+        System.out.println(result);
+    }
+
 
 }
