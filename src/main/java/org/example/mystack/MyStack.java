@@ -72,7 +72,10 @@ public class MyStack {
                 int leftIndex = stackIndex.pop();
                 if(!stackIndex.isEmpty()) {
                     int height = Math.min(arr[stackIndex.peek()], curValue) - arr[leftIndex];
-                    int width = right - leftIndex;
+                    int width = right - stackIndex.peek() - 1;
+                    //int width = right - leftIndex;  //错误原因是之前存在结算了的，会把结算了的小的数据丢掉
+                    System.out.println("width1: "+width);
+                    System.out.println("width2: "+(right - leftIndex));
                     maxWater += height * width;
                 }
             }
@@ -82,6 +85,37 @@ public class MyStack {
         System.out.println(maxWater);
 
         return maxWater;
+    }
+
+    public long maxWater1(int[] arr) {
+        long water = 0;
+        if (arr == null || arr.length <= 2) {
+            return water;
+        }
+
+        Stack<Integer> stack = new Stack<>();
+
+        for (int i = 0; i < arr.length; i++) {
+            while (!stack.isEmpty() && arr[i] > arr[stack.peek()]) {
+                int bottom = stack.pop();  // 当前凹槽的底部
+
+                if (stack.isEmpty()) {
+                    break;
+                }
+
+                int left = stack.peek();   // 左边界
+                int right = i;             // 右边界
+
+                // 计算高度和宽度
+                int height = Math.min(arr[left], arr[right]) - arr[bottom];
+                int width = right - left - 1;
+
+                water += (long) height * width;
+            }
+            stack.push(i);
+        }
+
+        return water;
     }
 
     public static void main(String[] args) {
